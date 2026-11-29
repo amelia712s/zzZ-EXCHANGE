@@ -14,6 +14,9 @@
     }
     body {
       min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       margin: 0;
       color: var(--lime);
       font: 16px var(--mono);
@@ -55,6 +58,12 @@
     .site-nav a[aria-current] { font-weight: 700; }
     .site-nav a:hover { background: #e8eaff; }
     main { padding: clamp(19px, 4vw, 46px) clamp(12px, 1.6vw, 26px) 42px; }
+    main:has(.player:not([hidden])) {
+      flex: 1;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(19px, 4vw, 42px);
+    }
     .content-view { width: min(100%, 680px); margin: clamp(28px, 10vh, 110px) auto; }
     .content-view h1 { font-size: clamp(25px, 5vw, 40px); margin: 0 0 18px; }
     .content-view p { line-height: 1.6; }
@@ -63,6 +72,7 @@
       display: grid;
       grid-template-columns: minmax(0, min(56%, 820px)) minmax(0, min(38%, 540px));
       align-items: center;
+      justify-content: center;
       gap: clamp(24px, 3vw, 52px);
       width: 100%;
       margin: 0 auto;
