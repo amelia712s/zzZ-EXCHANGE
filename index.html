@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>zZz EXCHANGE</title>
+  <style>
+    @font-face {
+      font-family: "Dream Mono";
+      src: url("dream-title.woff") format("woff");
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 14px clamp(8px, 2vw, 22px);
+      color: #d8dbd9;
+      font: 13px ui-monospace, Menlo, monospace;
+      background: radial-gradient(ellipse at 50% 43%, #24272a 0, #101113 53%, #050506 92%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: url("grain.png") repeat;
+      opacity: .26;
+      mix-blend-mode: soft-light;
+    }
+    .player {
+      width: min(100%, 920px, max(420px, calc(145svh - 155px)));
+      filter: drop-shadow(0 22px 18px #080b13b0) saturate(.82) contrast(1.06);
+    }
+    .tv {
+      width: 98%;
+      margin: auto;
+      padding: clamp(7px, 1.15vw, 15px);
+      border: 1px solid #535459;
+      border-bottom-color: #131415;
+      border-radius: 10px 10px 5px 5px;
+      background: linear-gradient(146deg, #414247, #27292c 38%, #222326 72%, #303136);
+      box-shadow: inset 0 1px 1px #fff3, inset -2px -2px 3px #0009, 0 5px 9px #000b;
+    }
+    .bezel {
+      padding: 3.1% 4%;
+      border: 1px solid #111214;
+      border-radius: 6px;
+      background: conic-gradient(from 45deg, #1b1c1e 0 25%, #44464b 0 50%, #303236 0 75%, #191a1c 0);
+      box-shadow: inset 0 1px 3px #000, 0 1px 1px #fff2;
+    }
+    .screen {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1200 / 802;
+      background: #080a0b;
+      box-shadow: 0 0 0 3px #08090a, 0 0 0 6px #0d0e10, 0 3px 12px 6px #000b;
+    }
+    .screen::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      border-radius: 7% / 9%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 2% 0%, #c5d8ff40, transparent 35%),
+        repeating-linear-gradient(transparent 0 2px, #0002 2px 3px);
+      box-shadow: inset 0 0 24px 6px #04070d78;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+      background: #080a0b;
+    }
+    .chin {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+      padding: 10px 3%;
+      border: 1px solid #141517;
+      border-radius: 3px;
+      background: linear-gradient(#17181a, #252629);
+      box-shadow: inset 0 1px 4px #0009, 0 1px 1px #fff2;
+    }
+    .chin img { display: block; width: clamp(96px, 20vw, 164px); height: auto; }
+    .speaker {
+      width: min(100%, 90px);
+      height: 12px;
+      background: repeating-linear-gradient(90deg, #111214 0 2px, #37383b 2px 4px);
+      border-radius: 2px;
+    }
+    .led {
+      justify-self: end;
+      width: 6px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #a5543c;
+      box-shadow: 0 0 5px #c46746;
+    }
+    .player[data-playing="true"] .led {
+      background: #bbdf62;
+      box-shadow: 0 0 7px #bbdf62;
+    }
+    .deck {
+      padding: 10px 5%;
+      border: 1px solid #555a5b;
+      border-radius: 3px;
+      background: linear-gradient(#38393b 0, #191a1c 12%, #242527 90%, #101113);
+      box-shadow: inset 2px 2px 1px #fff3, inset -4px -5px 6px #0006;
+    }
+    .slot {
+      position: relative;
+      width: min(78%, 370px);
+      height: 42px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      border: 3px solid #151717;
+      border-bottom-color: #4e5253;
+      border-radius: 6px;
+      background: #090b0b;
+      box-shadow: inset 0 4px 10px #000;
+    }
+    .reel-label {
+      width: 92%;
+      margin: 0;
+      padding: 5px 8px;
+      text-align: center;
+      color: #1d241a;
+      background: repeating-linear-gradient(0deg, #0001 0 1px, transparent 1px 3px), #c5cfba;
+      border-radius: 2px;
+      font: 500 clamp(11px, 2vw, 15px) "Dream Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    .playback-error {
+      position: relative;
+      z-index: 3;
+      margin: 0 10px;
+      padding: 8px 12px;
+      text-align: center;
+      background: #101315;
+    }
+  </style>
+</head>
+<body>
+  <main class="player" data-playing="false" aria-label="zZz EXCHANGE 릴카드 플레이어">
+    <section class="tv" aria-label="브라운관 모니터">
+      <div class="bezel">
+        <div class="screen">
+          <video id="dream" src="dream.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="꿈 영상"></video>
+          <p class="playback-error" role="status" hidden></p>
+        </div>
+      </div>
+      <div class="chin">
+        <div class="speaker" aria-hidden="true"></div>
+        <img src="logo.png" alt="zZz EXCHANGE">
+        <span class="led" aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="deck" aria-label="릴카드 데크">
+      <div class="slot">
+        <h1 class="reel-label">토끼가 방 안에 들어오는 꿈</h1>
+      </div>
+    </section>
+  </main>
+  <script>
+    const player = document.querySelector('.player');
+    const video = document.querySelector('#dream');
+    const errorMessage = document.querySelector('.playback-error');
+
+    video.addEventListener('playing', () => {
+      player.dataset.playing = 'true';
+      errorMessage.hidden = true;
+    });
+    video.addEventListener('pause', () => {
+      player.dataset.playing = 'false';
+    });
+    video.addEventListener('error', () => {
+      errorMessage.textContent = '꿈 영상을 불러올 수 없습니다.';
+      errorMessage.hidden = false;
+    });
+
+    video.muted = true;
+    video.play().catch((error) => {
+      if (error.name === 'NotAllowedError') {
+        errorMessage.textContent = '브라우저에서 자동 재생이 차단되었습니다.';
+        errorMessage.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
