@@ -199,6 +199,23 @@
       display: none;
     }
     .tv[data-photo-frame] .deck { margin-top: 16px; }
+    .tv[data-photo-frame="sony"] .tv-stage { aspect-ratio: 494 / 463; }
+    .tv[data-photo-frame="sony"] .tv-photo {
+      clip-path: polygon(.4% .6%, 100% 1%, 100% 92%, 97% 93%, 96% 96.5%, 89% 98.5%, 51% 100%, 10% 98.6%, 5% 97.2%, 2% 94%, 2% 93%, .7% 92%);
+    }
+    .tv[data-photo-frame="sony"] .bezel { inset: 8.4% 6.7% 25.1% 8.1%; }
+    .tv[data-photo-frame="sony"] .screen { border-radius: 1.8% / 2.4%; }
+    .sony-brand {
+      position: absolute;
+      left: 44%;
+      top: 77.4%;
+      width: 14%;
+      height: 4%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(104deg, #414549, #44484c);
+    }
+    .sony-brand img { width: 86%; height: 85%; object-fit: contain; }
     .play-button {
       position: relative;
       z-index: 3;
@@ -252,6 +269,7 @@
     <section class="tv" aria-label="브라운관 모니터">
       <div class="tv-stage">
         <img class="tv-photo" alt="" hidden>
+        <div class="sony-brand" hidden><img src="logo.png" alt="zzZ EXCHANGE"></div>
       <div class="bezel">
         <div class="screen">
           <video id="dream" src="dream.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="꿈 영상"></video>
@@ -278,11 +296,20 @@
     const video = document.querySelector('#dream');
     const tvPhoto = document.querySelector('.tv-photo');
 
+    const sonyBrand = document.querySelector('.sony-brand');
+    let photoModel = 'sony';
+
     tvPhoto.addEventListener('load', () => {
-      tvPhoto.closest('.tv').setAttribute('data-photo-frame', '');
+      tvPhoto.closest('.tv').dataset.photoFrame = photoModel;
       tvPhoto.hidden = false;
+      sonyBrand.hidden = photoModel !== 'sony';
     });
-    tvPhoto.src = 'toshiba-tv.jpg';
+    tvPhoto.addEventListener('error', () => {
+      if (photoModel !== 'sony') return;
+      photoModel = 'toshiba';
+      tvPhoto.src = 'toshiba-tv.jpg';
+    });
+    tvPhoto.src = 'sony-tv.jpg';
     const playButton = document.querySelector('.play-button');
     const errorMessage = document.querySelector('.playback-error');
 
