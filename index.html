@@ -27,12 +27,18 @@
       top: 0;
       z-index: 10;
       background: #0b0c91;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr);
+      align-items: center;
+      padding-inline: clamp(12px, 1.6vw, 26px);
     }
+    .site-logo { display: block; justify-self: start; }
+    .site-logo img { display: block; width: clamp(80px, 10vw, 140px); max-width: 100%; height: auto; }
     .site-nav {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(8px, 2vw, 20px);
-      width: min(100% - 24px, 560px);
+      width: 100%;
       margin: auto;
       padding: 12px 0;
       text-align: center;
@@ -55,7 +61,7 @@
     .reel-link { display: inline-block; padding: 12px 0; text-underline-offset: 5px; }
     .player {
       display: grid;
-      grid-template-columns: minmax(0, min(53%, 820px)) minmax(0, 1fr);
+      grid-template-columns: minmax(0, min(56%, 820px)) minmax(0, min(38%, 540px));
       align-items: center;
       gap: clamp(24px, 3vw, 52px);
       width: 100%;
@@ -78,6 +84,13 @@
     .dream-reading [lang="en"] { display: block; margin-top: .15em; word-break: normal; }
     .dream-reading h1 + p,
     .dream-reading p[lang="en"] + p:not([lang]) { margin-top: .65em; }
+    @media (max-width: 850px) {
+      .site-header { grid-template-columns: minmax(0, 110px) minmax(0, 560px); gap: 12px; }
+    }
+    @media (max-width: 480px) {
+      .site-header { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .site-logo { padding-top: 10px; }
+    }
     @media (max-width: 720px) {
       .player { grid-template-columns: minmax(0, 1fr); width: min(100%, 480px); gap: 12px; }
     }
@@ -144,6 +157,7 @@
 </head>
 <body>
   <header class="site-header">
+    <a class="site-logo" href="#home"><img src="logo.png" alt="zzZ EXCHANGE"></a>
     <nav class="site-nav" aria-label="주 메뉴">
       <a href="#home" data-nav="home">HOME</a>
       <a href="#dream" data-nav="dream" aria-current="location">DREAM</a>
