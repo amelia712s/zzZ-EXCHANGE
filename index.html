@@ -58,6 +58,8 @@
       margin: 0 auto;
     }
     .dream-reading {
+      color: var(--lime);
+      font-family: var(--mono);
       padding: 18px 0 18px clamp(16px, 2.4vw, 30px);
       border-left: 1px solid #b7e94e70;
     }
@@ -70,13 +72,12 @@
     .dream-reading h2 { margin: 0 0 8px; font-size: 16px; }
     .dream-reading p {
       margin: 0 0 12px;
-      color: #f0f0ff;
       line-height: 1.65;
       word-break: keep-all;
     }
     .dream-reading p:last-child { margin-bottom: 0; }
     @media (max-width: 720px) {
-      .player { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .player { grid-template-columns: minmax(0, 1fr); width: min(100%, 480px); gap: 12px; }
       .dream-reading { padding: 18px 0 0; border-left: 0; border-top: 1px solid #b7e94e70; }
     }
     .tv {
