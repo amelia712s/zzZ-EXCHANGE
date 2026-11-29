@@ -164,6 +164,42 @@
       box-shadow: inset 0 0 5px #55452f70;
       font: 500 clamp(12px, 2.2vw, 17px) "Dream Mono", var(--mono);
     }
+    .tv[data-photo-frame] {
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tv[data-photo-frame] .tv-stage {
+      position: relative;
+      aspect-ratio: 558 / 567;
+    }
+    .tv-photo {
+      position: absolute;
+      width: 131.9%;
+      height: 112%;
+      left: -15.95%;
+      top: -2.47%;
+      clip-path: polygon(12.8% 6%, 13.7% 3.8%, 16.4% 2.8%, 30% 2.2%, 70% 2.3%, 84.5% 2.8%, 86.3% 4%, 87.4% 6.3%, 87.9% 35%, 87.5% 81%, 87% 87%, 85.3% 89%, 84.5% 91.5%, 76% 91.5%, 75.4% 90.6%, 23% 90.6%, 22% 91.2%, 14.5% 91.2%, 13.8% 88.5%, 12.5% 87%, 12.1% 84%, 12.1% 50%);
+    }
+    .tv[data-photo-frame] .bezel {
+      position: absolute;
+      inset: 11.3% 12.1% 36.2% 11.9%;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tv[data-photo-frame] .screen {
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 8% / 9%;
+      box-shadow: none;
+    }
+    .tv[data-photo-frame] .screen::after,
+    .tv[data-photo-frame] .chin {
+      display: none;
+    }
+    .tv[data-photo-frame] .deck { margin-top: 16px; }
     .play-button {
       position: relative;
       z-index: 3;
@@ -215,6 +251,8 @@
     </section>
     <section class="player" data-view="rabbit" data-playing="false" aria-label="zZz EXCHANGE 릴카드 플레이어">
     <section class="tv" aria-label="브라운관 모니터">
+      <div class="tv-stage">
+        <img class="tv-photo" alt="" hidden>
       <div class="bezel">
         <div class="screen">
           <video id="dream" src="dream.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="꿈 영상"></video>
@@ -227,6 +265,7 @@
         <img src="logo.png" alt="zZz EXCHANGE">
         <span class="led" aria-hidden="true"></span>
       </div>
+      </div>
       <div class="deck">
         <div class="slot">
           <h1 class="reel-label">토끼가 방 안에 들어오는 꿈</h1>
@@ -238,6 +277,13 @@
   <script>
     const player = document.querySelector('.player');
     const video = document.querySelector('#dream');
+    const tvPhoto = document.querySelector('.tv-photo');
+
+    tvPhoto.addEventListener('load', () => {
+      tvPhoto.closest('.tv').setAttribute('data-photo-frame', '');
+      tvPhoto.hidden = false;
+    });
+    tvPhoto.src = 'crt-tv.jpg';
     const playButton = document.querySelector('.play-button');
     const errorMessage = document.querySelector('.playback-error');
 
