@@ -7,11 +7,6 @@
   <title>zzZ EXCHANGE</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Joungkyun/font-d2coding/d2coding.css">
   <style>
-    @font-face {
-      font-family: "Dream Mono";
-      src: url("dream-title.woff") format("woff");
-      font-display: swap;
-    }
     * { box-sizing: border-box; }
     :root {
       --lime: #b7e94e;
@@ -55,25 +50,24 @@
     .content-view p { line-height: 1.6; }
     .reel-link { display: inline-block; padding: 12px 0; text-underline-offset: 5px; }
     .player {
-      width: min(100%, 900px);
+      width: min(100%, 820px);
       margin: 0 auto;
-      filter: drop-shadow(0 22px 15px #01021fbd);
     }
     .tv {
-      padding: clamp(9px, 2.1vw, 20px);
-      border: 1px solid #53545a;
-      border-top-color: #86868b;
-      border-bottom-color: #0a0a0b;
-      border-radius: clamp(13px, 3vw, 32px) clamp(13px, 3vw, 32px) 14px 14px;
-      background: linear-gradient(155deg, #55555a, #303135 31%, #222326 76%, #36373b);
-      box-shadow: inset 0 4px 3px #fff3, inset 5px 0 8px #fff1,
-        inset -8px -9px 10px #0008, 0 7px 0 #111216, 0 12px 0 -3px #0a0a10;
+      position: relative;
+      padding: clamp(10px, 2.2vw, 25px) clamp(9px, 2vw, 24px) 0;
+      border: 1px solid #686e74;
+      border-bottom-color: #171a1d;
+      border-radius: 3% 3% 5% 5% / 4% 4% 6% 6%;
+      background: linear-gradient(145deg, #575e66, #393f46 47%, #2a2f35 83%);
+      box-shadow: inset 0 3px 2px #c6d2db30, inset -4px 0 7px #04060860,
+        0 8px 0 -2px #191d23, 0 22px 28px -10px #010221d9;
     }
     .bezel {
-      padding: clamp(5px, 1.5vw, 16px);
-      border-radius: 4.5% / 6%;
-      background: conic-gradient(from 57deg, #17181a, #323337 23%, #5a5a61 45%, #28292b 69%, #111214 88%, #17181a);
-      box-shadow: inset 0 4px 6px #000c, 0 2px 2px #fff2;
+      padding: clamp(5px, 1.2vw, 12px);
+      border-radius: 2.4% / 3.3%;
+      background: linear-gradient(155deg, #171b1f 18%, #272c31 52%, #686f76);
+      box-shadow: inset 0 2px 5px #0a0d10bf, 0 1px 0 #bec6cc38;
     }
     .screen {
       position: relative;
@@ -83,139 +77,76 @@
       width: 100%;
       aspect-ratio: var(--video-ratio, 1200 / 802);
       overflow: hidden;
-      border-radius: 4% / 6%;
+      border-radius: 2.2% / 3%;
       background: #080a0b;
-      box-shadow: 0 0 0 3px #050506, 0 0 0 6px #151619, 0 0 8px 7px #000c;
+      box-shadow: 0 0 0 2px #06080a, 0 0 7px 4px #06080ab0;
     }
     .screen::after {
       content: "";
       position: absolute;
-      z-index: 2;
       inset: 0;
-      border-radius: 7% / 9%;
+      z-index: 2;
       pointer-events: none;
-      background: radial-gradient(ellipse at 2% 0%, #c5d8ff26, transparent 35%);
-      box-shadow: inset 0 0 24px 6px #04070d78;
+      box-shadow: inset 0 0 clamp(8px, 2.6vw, 26px) #06090c80;
     }
     video {
-      width: 100%;
-      height: 100%;
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       background: #080a0b;
     }
-    .chin {
+    .brand-panel {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      gap: 10px;
-      margin-top: 9px;
-      padding: 10px 3%;
-      border: 1px solid #141517;
-      border-radius: 3px;
-      background: linear-gradient(#17181a, #252629);
-      box-shadow: inset 0 1px 4px #0009, 0 1px 1px #fff2;
+      place-items: center;
+      padding: clamp(8px, 1.9vw, 18px) 0;
     }
-    .chin img { display: block; width: clamp(96px, 20vw, 164px); height: auto; }
+    .brand-panel img {
+      display: block;
+      width: clamp(120px, 29%, 226px);
+      height: auto;
+    }
+    .tv-base {
+      display: grid;
+      grid-template-columns: 1fr 24% 1fr;
+      align-items: center;
+      gap: 4%;
+      margin: 0 -1%;
+      padding: clamp(7px, 1.5vw, 13px) 5% clamp(9px, 1.8vw, 18px);
+      border-radius: 3% 3% 24% 24% / 6% 6% 42% 42%;
+      background: linear-gradient(#25292e, #171b20 84%, #292f35);
+      box-shadow: inset 0 2px 3px #0008, inset 0 -2px 2px #929ba240;
+    }
     .speaker {
-      width: min(100%, 90px);
-      height: 12px;
-      background: repeating-linear-gradient(90deg, #111214 0 2px, #37383b 2px 4px);
+      height: clamp(7px, 1.8vw, 16px);
       border-radius: 2px;
+      background: repeating-linear-gradient(#181c20 0 2px, #343a40 2px 3px);
+    }
+    .indicators {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.5vw, 14px);
     }
     .led {
-      justify-self: end;
-      width: 6px;
+      width: 5px;
       aspect-ratio: 1;
       border-radius: 50%;
       background: #a5543c;
-      box-shadow: 0 0 5px #c46746;
     }
     .player[data-playing="true"] .led {
       background: #bbdf62;
-      box-shadow: 0 0 7px #bbdf62;
+      box-shadow: 0 0 5px #bbdf62a0;
     }
-    .deck {
-      margin-top: clamp(6px, 1.4vw, 12px);
-      padding: clamp(9px, 1.5vw, 16px) 4%;
-      border: 1px solid #515156;
-      border-radius: 6px;
-      background: linear-gradient(#1a1b1d, #303034 45%, #1c1d1f);
-      box-shadow: inset 0 2px 5px #000a, 0 1px 1px #fff2;
+    .power-button {
+      width: clamp(10px, 2vw, 17px);
+      aspect-ratio: 1;
+      border: 1px solid #0c0e11;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #505961, #24292e 67%);
+      box-shadow: 0 1px 1px #77828a4d;
     }
-    .slot {
-      width: min(100%, 520px);
-      margin: auto;
-      padding: 6px clamp(7px, 2vw, 15px);
-      border: 2px solid #101114;
-      border-bottom: 6px solid #101114;
-      border-radius: 5px;
-      background: #1d1e22;
-      box-shadow: inset 0 1px 1px #7777, 0 2px 2px #000c;
-    }
-    .reel-label {
-      margin: 0;
-      padding: 6px 8px;
-      text-align: center;
-      color: #30291e;
-      background: #b4a071;
-      border-radius: 1px;
-      box-shadow: inset 0 0 5px #55452f70;
-      font: 500 clamp(12px, 2.2vw, 17px) "Dream Mono", var(--mono);
-    }
-    .tv[data-photo-frame] {
-      padding: 0;
-      border: 0;
-      background: none;
-      box-shadow: none;
-    }
-    .tv[data-photo-frame] .tv-stage {
-      position: relative;
-      aspect-ratio: 734 / 775;
-    }
-    .tv-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      clip-path: polygon(1.5% 7%, 2% 3%, 3.5% 1.4%, 20% 1%, 92% 1%, 96% 1.4%, 97.4% 3%, 98.4% 16%, 98.9% 52%, 98.3% 76%, 97.4% 93%, 96.4% 98.2%, 92% 99%, 8% 99%, 3.4% 98.3%, 2.4% 94%, 1.7% 77%, 1.2% 48%);
-    }
-    .tv[data-photo-frame] .bezel {
-      position: absolute;
-      inset: 10.1% 11.3% 34.6% 11.1%;
-      padding: 0;
-      background: none;
-      box-shadow: none;
-    }
-    .tv[data-photo-frame] .screen {
-      height: 100%;
-      aspect-ratio: auto;
-      border-radius: 8% / 9%;
-      box-shadow: none;
-    }
-    .tv[data-photo-frame] .screen::after,
-    .tv[data-photo-frame] .chin {
-      display: none;
-    }
-    .tv[data-photo-frame] .deck { margin-top: 16px; }
-    .tv[data-photo-frame="sony"] .tv-stage { aspect-ratio: 494 / 463; }
-    .tv[data-photo-frame="sony"] .tv-photo {
-      clip-path: polygon(.4% .6%, 100% 1%, 100% 92%, 97% 93%, 96% 96.5%, 89% 98.5%, 51% 100%, 10% 98.6%, 5% 97.2%, 2% 94%, 2% 93%, .7% 92%);
-    }
-    .tv[data-photo-frame="sony"] .bezel { inset: 8.4% 6.7% 25.1% 8.1%; }
-    .tv[data-photo-frame="sony"] .screen { border-radius: 1.8% / 2.4%; }
-    .sony-brand {
-      position: absolute;
-      left: 44%;
-      top: 77.4%;
-      width: 14%;
-      height: 4%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(104deg, #414549, #44484c);
-    }
-    .sony-brand img { width: 86%; height: 85%; object-fit: contain; }
     .play-button {
       position: relative;
       z-index: 3;
@@ -265,51 +196,32 @@
       <p>꿈 구매는 준비 중입니다.</p>
       <a class="reel-link" href="#dream">꿈 영상 보기</a>
     </section>
-    <section class="player" data-view="rabbit" data-playing="false" aria-label="zZz EXCHANGE 릴카드 플레이어">
-    <section class="tv" aria-label="브라운관 모니터">
-      <div class="tv-stage">
-        <img class="tv-photo" alt="" hidden>
-        <div class="sony-brand" hidden><img src="logo.png" alt="zzZ EXCHANGE"></div>
-      <div class="bezel">
-        <div class="screen">
-          <video id="dream" src="dream.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="꿈 영상"></video>
-          <button class="play-button" type="button" hidden>▶ 꿈 영상 재생</button>
-          <p class="playback-error" role="status" hidden></p>
+    <section class="player" data-view="rabbit" data-playing="false" aria-label="토끼가 방 안에 들어오는 꿈">
+      <div class="tv">
+        <div class="bezel">
+          <div class="screen">
+            <video id="dream" src="dream.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="꿈 영상"></video>
+            <button class="play-button" type="button" hidden>▶ 꿈 영상 재생</button>
+            <p class="playback-error" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="brand-panel">
+          <img src="logo.png" alt="zzZ EXCHANGE">
+        </div>
+        <div class="tv-base" aria-hidden="true">
+          <div class="speaker"></div>
+          <div class="indicators">
+            <span class="led"></span>
+            <span class="power-button"></span>
+          </div>
+          <div class="speaker"></div>
         </div>
       </div>
-      <div class="chin">
-        <div class="speaker" aria-hidden="true"></div>
-        <img src="logo.png" alt="zZz EXCHANGE">
-        <span class="led" aria-hidden="true"></span>
-      </div>
-      </div>
-      <div class="deck">
-        <div class="slot">
-          <h1 class="reel-label">토끼가 방 안에 들어오는 꿈</h1>
-        </div>
-      </div>
-    </section>
     </section>
   </main>
   <script>
     const player = document.querySelector('.player');
     const video = document.querySelector('#dream');
-    const tvPhoto = document.querySelector('.tv-photo');
-
-    const sonyBrand = document.querySelector('.sony-brand');
-    let photoModel = 'sony';
-
-    tvPhoto.addEventListener('load', () => {
-      tvPhoto.closest('.tv').dataset.photoFrame = photoModel;
-      tvPhoto.hidden = false;
-      sonyBrand.hidden = photoModel !== 'sony';
-    });
-    tvPhoto.addEventListener('error', () => {
-      if (photoModel !== 'sony') return;
-      photoModel = 'toshiba';
-      tvPhoto.src = 'toshiba-tv.jpg';
-    });
-    tvPhoto.src = 'sony-tv.jpg';
     const playButton = document.querySelector('.play-button');
     const errorMessage = document.querySelector('.playback-error');
 
