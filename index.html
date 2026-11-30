@@ -108,6 +108,49 @@
       font-size: clamp(14px, 2vw, 16px);
       word-break: keep-all;
     }
+    .sell-view { margin-top: clamp(20px, 5vh, 54px); }
+    .dream-application {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+      padding: clamp(16px, 4vw, 30px);
+      border: 1px solid var(--lime);
+    }
+    .application-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+    .dream-application label { display: grid; gap: 7px; }
+    .dream-application input,
+    .dream-application select,
+    .dream-application textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--lime);
+      border-radius: 0;
+      background: #08095e;
+      color: var(--lime);
+      color-scheme: dark;
+      font: inherit;
+    }
+    .dream-application textarea { min-height: 112px; resize: vertical; }
+    .dream-application input::placeholder,
+    .dream-application textarea::placeholder { color: #d3e8a5; }
+    .dream-application button {
+      justify-self: start;
+      padding: 10px 16px;
+      border: 0;
+      background: #fff;
+      color: #0b0c91;
+      font: inherit;
+      cursor: pointer;
+    }
+    .dream-application [role="status"] { margin: 0; }
+    .application-note { font-size: .875rem; }
+    @media (max-width: 520px) {
+      .application-fields { grid-template-columns: minmax(0, 1fr); }
+    }
     .dream-album { width: min(100%, 1160px); }
     .dream-album h1 { text-align: center; }
     .dream-grid {
@@ -1967,9 +2010,31 @@
         </li>
       </ul>
     </section>
-    <section class="content-view" data-view="sell" hidden>
-      <h1>꿈 판매하기</h1>
-      <p>꿈 판매는 준비 중입니다.</p>
+    <section class="content-view sell-view" data-view="sell" hidden>
+      <h1>꿈 등록 신청서</h1>
+      <p class="application-note" id="application-note">전시 체험용 신청서입니다. 입력 내용은 저장하거나 전송하지 않습니다.</p>
+      <form class="dream-application" aria-describedby="application-note">
+        <div class="application-fields">
+          <label>꿈 제목
+            <input type="text" maxlength="80" pattern=".*\S.*" required placeholder="기억에 남은 장면으로 제목을 적어주세요">
+          </label>
+          <label>꿈을 꾼 날짜 (선택)
+            <input type="date">
+          </label>
+        </div>
+        <label>꿈 내용
+          <textarea maxlength="1500" required placeholder="꿈에서 본 장면과 그때 느낀 감정을 적어주세요"></textarea>
+        </label>
+        <label>등록 목적
+          <select required>
+            <option value="" disabled selected>등록 목적 선택</option>
+            <option value="keep">소장</option>
+            <option value="sell">판매 신청</option>
+          </select>
+        </label>
+        <button type="submit">꿈 등록 신청</button>
+        <p role="status"></p>
+      </form>
     </section>
     <section class="content-view" data-view="cart" hidden>
       <h1>CART</h1>
@@ -2122,6 +2187,24 @@
       playButton.addEventListener('click', play);
       dreamPlayers.set(player.dataset.view, {video, play});
     }
+
+    const application = document.querySelector('.dream-application');
+    const dreamDescription = application.querySelector('textarea');
+    const applicationStatus = application.querySelector('[role="status"]');
+    application.addEventListener('input', () => {
+      dreamDescription.setCustomValidity('');
+      applicationStatus.textContent = '';
+    });
+    application.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!dreamDescription.value.trim()) {
+        dreamDescription.setCustomValidity('꿈 내용을 입력해 주세요.');
+        dreamDescription.reportValidity();
+        return;
+      }
+      application.reset();
+      applicationStatus.textContent = '전시 체험용 꿈 등록 신청이 완료되었습니다.';
+    });
 
     const views = Array.from(document.querySelectorAll('[data-view]'));
     const navLinks = document.querySelectorAll('[data-nav]');
