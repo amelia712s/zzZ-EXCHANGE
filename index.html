@@ -78,10 +78,22 @@
       width: fit-content;
       max-width: 100%;
       margin: 0;
-      padding: clamp(18px, 4vw, 32px);
+      display: grid;
+      gap: 12px;
       text-align: center;
-      background: #0b0c91;
       color: var(--lime);
+    }
+    .home-intro,
+    .home-cta {
+      background: #0b0c91;
+    }
+    .home-intro {
+      padding: clamp(18px, 4vw, 32px);
+    }
+    .home-cta {
+      display: block;
+      padding-inline: 16px;
+      line-height: 1.5;
     }
     .home-view .home-logo img {
       display: block;
@@ -252,11 +264,13 @@
   </header>
   <main>
     <section class="content-view home-view" data-view="home" hidden>
-      <h1 class="home-logo"><img src="logo.png" alt="zzZ EXCHANGE"></h1>
+      <div class="home-intro">
+        <h1 class="home-logo"><img src="logo.png" alt="zzZ EXCHANGE"></h1>
       <p class="home-description">꿈을 기록하고 전달할 수 있는 가까운 미래,<br>
         zZz EXCHANGE는 꿈의 출처를 확인하고 기록·분류·인증·유통을 관리하는 거래소다.<br>
         사람들은 인증된 꿈을 통해 미래에 대한 기대를 얻고, 불안을 덜거나 특별한 기억을 간직한다.</p>
-      <a class="reel-link" href="#dream" lang="en">HAD A GOOD DREAM?</a>
+      </div>
+      <a class="reel-link home-cta" href="#dream" lang="en">LOOKING FOR SOME LUCK? HERE'S A GOOD DREAM FOR YOU</a>
     </section>
     <section class="content-view dream-album" data-view="dream" hidden>
       <h1>DREAM</h1>
