@@ -147,7 +147,34 @@
       font: inherit;
       cursor: pointer;
     }
-    .dream-application [role="status"] { margin: 0; }
+    .application-dialog {
+      width: min(90vw, 480px);
+      padding: clamp(26px, 7vw, 52px);
+      border: 2px solid var(--lime);
+      background: #0b0c91;
+      color: var(--lime);
+      font: inherit;
+      text-align: center;
+      box-shadow: 0 0 36px #b7e94e65, 8px 8px 0 #05054b;
+    }
+    .application-dialog[open] { animation: application-arrival .5s cubic-bezier(.16, 1.2, .35, 1) both; }
+    .application-dialog::backdrop { background: #02021cdb; }
+    .application-dialog h2 { margin: 0 0 24px; font-size: clamp(22px, 5vw, 32px); word-break: keep-all; }
+    .application-dialog button {
+      padding: 9px 24px;
+      border: 0;
+      color: #0b0c91;
+      background: #fff;
+      cursor: pointer;
+      font: inherit;
+    }
+    @keyframes application-arrival {
+      from { opacity: 0; transform: scale(.58) translateY(16px); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .application-dialog[open] { animation: none; }
+    }
     .application-note { font-size: .875rem; }
     @media (max-width: 520px) {
       .application-fields { grid-template-columns: minmax(0, 1fr); }
@@ -178,9 +205,8 @@
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
-      padding: 1px;
-      border-radius: 16% / 22%;
-      background: var(--lime);
+      clip-path: url(#dream-thumbnail-shape);
+      background: #080a0b;
     }
     .dream-thumb-crop {
       display: block;
@@ -2046,7 +2072,6 @@
           </select>
         </label>
         <button type="submit">꿈 등록 신청</button>
-        <p role="status"></p>
       </form>
     </section>
     <section class="content-view" data-view="cart" hidden>
@@ -2171,6 +2196,17 @@
       </aside>
     </section>
   </main>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="dream-thumbnail-shape" clipPathUnits="objectBoundingBox">
+        <path d="M .115 .035 Q .5 -.031 .885 .035 Q .965 .044 .977 .145 Q 1.02 .5 .977 .855 Q .965 .956 .885 .965 Q .5 1.031 .115 .965 Q .035 .956 .023 .855 Q -.02 .5 .023 .145 Q .035 .044 .115 .035 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <dialog class="application-dialog" aria-labelledby="application-result">
+    <h2 id="application-result">신청이 완료 되었습니다 !</h2>
+    <form method="dialog"><button autofocus>확인</button></form>
+  </dialog>
   <script>
     const frameSource = document.querySelector('.tv-frame').src;
     const dreamPlayers = new Map();
@@ -2203,10 +2239,9 @@
 
     const application = document.querySelector('.dream-application');
     const dreamDescription = application.querySelector('textarea');
-    const applicationStatus = application.querySelector('[role="status"]');
+    const applicationDialog = document.querySelector('.application-dialog');
     application.addEventListener('input', () => {
       dreamDescription.setCustomValidity('');
-      applicationStatus.textContent = '';
     });
     application.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -2216,7 +2251,7 @@
         return;
       }
       application.reset();
-      applicationStatus.textContent = '전시 체험용 꿈 등록 신청이 완료되었습니다.';
+      applicationDialog.showModal();
     });
 
     const views = Array.from(document.querySelectorAll('[data-view]'));
