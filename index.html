@@ -360,10 +360,10 @@
         zZz EXCHANGE는 꿈의 출처를 확인하고 기록·분류·인증·유통을 관리하는 거래소다.<br>
         사람들은 인증된 꿈을 통해 미래에 대한 기대를 얻고, 불안을 덜거나 특별한 기억을 간직한다.</p>
       </div>
-      <a class="reel-link home-cta" href="#dream" lang="en">LOOKING FOR SOME LUCK? HERE'S A GOOD DREAM FOR YOU</a>
+      <a class="reel-link home-cta" href="#dream" lang="en" data-type-title>LOOKING FOR SOME LUCK? HERE'S A GOOD DREAM FOR YOU</a>
     </section>
     <section class="content-view dream-album" data-view="dream" hidden>
-      <h1>DREAM</h1>
+      <h1 data-type-title>DREAM</h1>
       <p class="dream-intro">
         <strong>당신은 어떤 행운을 찾고 있나요?</strong>
         잠에서 깨어난 사람들이 밤사이 꾼 꿈을 이곳에 내놓았습니다. 뜻밖의 기회, 기다리던 만남, 마음이 놓이는 하루. 등록된 꿈을 둘러보고, 당신의 내일에 데려가고 싶은 행운을 골라보세요.
@@ -2052,7 +2052,7 @@
       </ul>
     </section>
     <section class="content-view sell-view" data-view="sell" hidden>
-      <h1>꿈 등록 신청서</h1>
+      <h1 data-type-title>꿈 등록 신청서</h1>
       <p class="application-note" id="application-note">전시 체험용 신청서입니다. 입력 내용은 저장하거나 전송하지 않습니다.</p>
       <form class="dream-application" aria-describedby="application-note">
         <div class="application-fields application-contact">
@@ -2085,7 +2085,7 @@
       </form>
     </section>
     <section class="content-view" data-view="cart" hidden>
-      <h1>CART</h1>
+      <h1 data-type-title>CART</h1>
       <p>장바구니에 담긴 꿈이 없습니다.</p>
       <a class="reel-link" href="#dream">꿈 둘러보기</a>
     </section>
@@ -2287,6 +2287,26 @@
       }
     }, {threshold: .08});
 
+    function typeTitle(title) {
+      const label = title.textContent;
+      title.setAttribute('aria-label', label);
+      const letters = Array.from(label, (character) => {
+        const letter = document.createElement('span');
+        letter.textContent = character;
+        letter.setAttribute('aria-hidden', 'true');
+        return letter;
+      });
+      title.replaceChildren(...letters);
+      const interval = Math.min(90, 1450 / letters.length);
+      letters.forEach((letter, index) => {
+        letter.animate([{opacity: 0}, {opacity: 1}], {
+          duration: 1,
+          delay: index * interval,
+          fill: 'backwards'
+        });
+      });
+    }
+
     function showView() {
       const route = window.location.hash.slice(1);
       const hash = route === 'buy' ? 'cart' : route;
@@ -2302,6 +2322,8 @@
         else video.pause();
       }
       window.scrollTo(0, 0);
+      const title = views.find((view) => view.dataset.view === page)?.querySelector('[data-type-title]');
+      if (title && !reducedMotion.matches) typeTitle(title);
       dreamReveal.disconnect();
       if (page === 'sell' && !reducedMotion.matches) {
         application.animate(
