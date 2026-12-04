@@ -343,7 +343,21 @@
       background: #101315;
     }
 
-    .dream-reading .dream-purchase { margin-top: 12px; }
+    .dream-reading .dream-purchase {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: 20px;
+      padding: 10px 24px;
+      background: var(--lime);
+      color: #0b0c91;
+      border: 2px solid var(--lime);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dream-reading .dream-purchase:hover { background: #fff; }
+    .dream-reading .dream-purchase:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     .checkout-view { max-width: 940px; }
     .checkout-view h1 { margin: 0 0 16px; }
     .checkout-view h2 { margin: 0 0 18px; font-size: 1.25rem; }
