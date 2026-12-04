@@ -122,6 +122,7 @@
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: 16px;
     }
+    .application-contact { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     .dream-application label { display: grid; gap: 7px; }
     .dream-application input,
     .dream-application select,
@@ -160,6 +161,7 @@
     .application-dialog[open] { animation: application-arrival .5s cubic-bezier(.16, 1.2, .35, 1) both; }
     .application-dialog::backdrop { background: #02021cdb; }
     .application-dialog h2 { margin: 0 0 24px; font-size: clamp(22px, 5vw, 32px); word-break: keep-all; }
+    .application-dialog p { margin: 0 0 24px; line-height: 1.6; word-break: keep-all; }
     .application-dialog button {
       padding: 9px 24px;
       border: 0;
@@ -2053,6 +2055,14 @@
       <h1>꿈 등록 신청서</h1>
       <p class="application-note" id="application-note">전시 체험용 신청서입니다. 입력 내용은 저장하거나 전송하지 않습니다.</p>
       <form class="dream-application" aria-describedby="application-note">
+        <div class="application-fields application-contact">
+          <label>이름
+            <input type="text" autocomplete="name" maxlength="80" pattern=".*\S.*" required placeholder="이름을 입력해 주세요">
+          </label>
+          <label>이메일
+            <input type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
+          </label>
+        </div>
         <div class="application-fields">
           <label>꿈 제목
             <input type="text" maxlength="80" pattern=".*\S.*" required placeholder="기억에 남은 장면으로 제목을 적어주세요">
@@ -2203,8 +2213,9 @@
       </clipPath>
     </defs>
   </svg>
-  <dialog class="application-dialog" aria-labelledby="application-result">
-    <h2 id="application-result">신청이 완료 되었습니다 !</h2>
+  <dialog class="application-dialog" aria-labelledby="application-result" aria-describedby="application-followup">
+    <h2 id="application-result">신청이 완료되었습니다!</h2>
+    <p id="application-followup">꿈 기록을 확인하는 데 2~3일 정도 걸립니다.<br>메일로 확인해 주세요.</p>
     <form method="dialog"><button autofocus>확인</button></form>
   </dialog>
   <script>
