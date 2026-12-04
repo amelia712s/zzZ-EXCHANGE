@@ -2268,6 +2268,25 @@
     const views = Array.from(document.querySelectorAll('[data-view]'));
     const navLinks = document.querySelectorAll('[data-nav]');
 
+    const dreamCards = Array.from(document.querySelectorAll('.dream-grid > li'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const dreamReveal = new IntersectionObserver((entries, observer) => {
+      if (reducedMotion.matches) return;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.animate(
+          [{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'translateY(0)'}],
+          {
+            duration: 580,
+            delay: (dreamCards.indexOf(target) % 4) * 55,
+            easing: 'cubic-bezier(.22, .75, .3, 1)',
+            fill: 'backwards'
+          }
+        );
+      }
+    }, {threshold: .08});
+
     function showView() {
       const route = window.location.hash.slice(1);
       const hash = route === 'buy' ? 'cart' : route;
@@ -2283,6 +2302,10 @@
         else video.pause();
       }
       window.scrollTo(0, 0);
+      dreamReveal.disconnect();
+      if (page === 'dream' && !reducedMotion.matches) {
+        for (const card of dreamCards) dreamReveal.observe(card);
+      }
     }
 
     window.addEventListener('hashchange', showView);
