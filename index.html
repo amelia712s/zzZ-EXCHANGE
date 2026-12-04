@@ -2303,6 +2303,12 @@
       }
       window.scrollTo(0, 0);
       dreamReveal.disconnect();
+      if (page === 'sell' && !reducedMotion.matches) {
+        application.animate(
+          [{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'translateY(0)'}],
+          {duration: 580, easing: 'cubic-bezier(.22, .75, .3, 1)'}
+        );
+      }
       if (page === 'dream' && !reducedMotion.matches) {
         for (const card of dreamCards) dreamReveal.observe(card);
       }
