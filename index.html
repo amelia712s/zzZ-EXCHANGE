@@ -2389,7 +2389,7 @@
     </section>
 
     <section class="content-view checkout-view" data-view="checkout" hidden aria-labelledby="checkout-title">
-      <h1 id="checkout-title" tabindex="-1">꿈 주문하기</h1>
+      <h1 id="checkout-title" tabindex="-1" data-type-title>꿈 주문하기</h1>
       <p>전시용 가상 주문입니다. 가상의 이름, 주소, 연락처를 입력해 주세요.</p>
       <form id="dream-checkout" class="checkout-layout">
         <section class="checkout-panel" aria-labelledby="delivery-heading">
@@ -2572,6 +2572,19 @@
       const title = views.find((view) => view.dataset.view === page)?.querySelector('[data-type-title]');
       if (title && !reducedMotion.matches) typeTitle(title);
       dreamReveal.disconnect();
+      if (page === 'checkout' && !reducedMotion.matches) {
+        checkoutForm.querySelectorAll('.checkout-panel').forEach((panel, index) => {
+          panel.animate(
+            [{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'translateY(0)'}],
+            {
+              duration: 580,
+              delay: index * 90,
+              easing: 'cubic-bezier(.22, .75, .3, 1)',
+              fill: 'backwards'
+            }
+          );
+        });
+      }
       if (page === 'sell' && !reducedMotion.matches) {
         application.animate(
           [{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'translateY(0)'}],
